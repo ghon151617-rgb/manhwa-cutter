@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auto Manhwa Cutter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Auto Manhwa Cutter</h1>
+      <p class="sub">Upload multiple stripe images and get each panel auto-cut into a ZIP file.</p>
+    </header>
+
+    <main>
+      <label class="filedrop" id="filedrop">
+        <input id="fileInput" type="file" accept="image/*" multiple />
+        <div class="filedrop-inner">
+          <strong>Tap to choose images</strong>
+          <span class="muted">or drag & drop them here</span>
+        </div>
+      </label>
+
+      <section class="controls">
+        <div class="control-row"><label>Scan width (px)</label><input id="scanWidth" type="number" value="800" /></div>
+        <div class="control-row"><label>Content threshold (%)</label><input id="contentThreshold" type="number" value="1" /></div>
+        <div class="control-row"><label>Padding (px)</label><input id="padding" type="number" value="8" /></div>
+        <div class="control-row"><label>Min gap between panels (px)</label><input id="minGap" type="number" value="6" /></div>
+      </section>
+
+      <section class="actions">
+        <button id="runBtn" class="btn primary">Run Cutter</button>
+        <button id="downloadBtn" class="btn" disabled>Download ZIP</button>
+      </section>
+
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-bar" id="progressBar"></div>
+        <span id="progressText">0%</span>
+      </div>
+
+      <section id="preview" class="preview"></section>
+      <div id="status" class="status muted"></div>
+    </main>
+
+    <footer class="footer">
+      <small>Client-side only — images never leave your device.</small>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
